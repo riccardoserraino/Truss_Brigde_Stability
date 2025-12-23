@@ -2,40 +2,14 @@
 
 
 
-%% Structural matrices
-% load 'truss_bridge_mkr.mat' into the workspace before running
-
-%123x123
-M_FF = M(1:123,1:123);
-C_FF = R(1:123,1:123);
-K_FF = K(1:123,1:123);
-
-%3x123
-M_FC = M(1:123,124:126);
-C_FC = R(1:123,124:126);
-K_FC = K(1:123,124:126);
-
-%123x3
-M_CF = M(124:126,1:123);
-C_CF = R(124:126,1:123);
-K_CF = K(124:126,1:123);
-
-%3x3 constrained motions
-M_CC = M(124:126,124:126);
-C_CC = R(124:126,124:126);
-K_CC = K(124:126,124:126);
-
-
-
-
 %% Natural frequencies and modes of vibration
 % load 'truss_bridge_fre.mat' into the workspace before running
-
+fre = load('truss_bridge_fre.mat');
 %123x1
-freq = freq();
+freq = fre.freq();
 
 %123x123
-phi = phi();
+phi = fre.phi();
 
 
 

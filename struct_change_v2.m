@@ -7,9 +7,18 @@
 mass = 22694.5685; %[kg]
 g = 9.81; %[m/s^2]
 
-mass_05p = mass * 0.05; 
-mass_025p = mass * 0.025;
-mass_0125p = mass * 0.0125;
+mass_05p = mass * 0.05; % maximum allowed increase
+mass_025p = mass * 0.025; % if two masses
+mass_0125p = mass * 0.0125; % if 4 masses
+
+tot_mass_max = mass*1.05; % max allowed mass of the bridge
+
+% verify constrained if added two diagonal beams around point B
+if (23818.3168 < tot_mass_max) 
+    fprintf('\nNew bridge mass respects constraint. \n');
+    fprintf('Remaining mass possible to add: %.6f kg\n', (tot_mass_max-23818.3168));
+    fprintf('If two masse: %.6f kg\n', (tot_mass_max-23818.3168)/2)
+end
 
 
 
@@ -130,10 +139,10 @@ reduction = (1 - a_max_c/a_max) * 100;
 
 fprintf('\nOriginal FRF max amplitude: %.4e at f = %.2f Hz\n', a_max, f_max);
 fprintf('Modified FRF max amplitude: %.4e at f = %.2f Hz\n', a_max_c, f_max_c);
-fprintf('Reduction: %.2f %%\n\n', reduction);
+fprintf('Reduction: %.5f %% \n\n', reduction);
 
-figure;
-plot(vect_f,mode_yBdd,  vect_f,mode_yBdd_c, "LineWidth",1.2), xlabel('[Hz]'), ylabel('[(m/s²) / N]'), title('FRF yB_d_d Comparison'), grid on, legend('yB_d_d', 'yB_{dd}C');
+% figure;
+% plot(vect_f,mode_yBdd,  vect_f,mode_yBdd_c, "LineWidth",1.2), xlabel('[Hz]'), ylabel('[(m/s²) / N]'), title('FRF yB_d_d Comparison'), grid on, legend('yB_d_d', 'yB_{dd}C');
 
 
 

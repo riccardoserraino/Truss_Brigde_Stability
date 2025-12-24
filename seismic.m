@@ -5,7 +5,7 @@
 
 %% Seismic input
 % Loading vectors and infos 
-data = load('seismic_displ.txt');   % (time [s], yO1 [m], yO2 [m])
+data = load('data_files/seismic_displ.txt');   % (time [s], yO1 [m], yO2 [m])
 
 t = data(:,1);
 yO1 = data(:,2);
@@ -33,7 +33,7 @@ freq_vec_30 = vect_f(1:k_max);
 
 
 %% Structural matrices
-S = load("truss_bridge_mkr.mat");
+S = load("data_files/truss_bridge_mkr.mat");
 
 % 123x123
 M_FF = S.M(1:123,1:123);

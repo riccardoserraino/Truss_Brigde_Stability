@@ -4,12 +4,9 @@
 
 %% Natural frequencies and modes of vibration
 % load 'truss_bridge_fre.mat' into the workspace before running
-fre = load('truss_bridge_fre.mat');
+fre = load('data_files/truss_bridge_fre.mat');
 %123x1
 freq = fre.freq();
-
-%123x123
-phi = fre.phi();
 
 
 

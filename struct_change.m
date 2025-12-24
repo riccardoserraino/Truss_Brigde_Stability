@@ -25,7 +25,7 @@ tot_mass_max = mass*1.05; % max allowed mass of the bridge
 
 
 %% Loading variables from the original structure frf.mat
-P = load('truss_bridge_frf.mat'); 
+P = load('data_files/truss_bridge_frf.mat'); 
 dof = 24;
 
 % fequency vector composition 
@@ -36,7 +36,7 @@ n = length(vect_f);
 
 
 %% Structural matrices of the original structure
-H = load("truss_bridge_mkr.mat");
+H = load("data_files/truss_bridge_mkr.mat");
 
 % 123x123
 M_FF = H.M(1:123,1:123);
@@ -82,7 +82,7 @@ end
 
 %% Structural matrices of the changed structure
 %H_c = load("truss_bridge_change_mkr.mat"); % version 1
-H_c = load("truss_bridge_change_v2_mkr.mat"); % version 2
+H_c = load("data_files/truss_bridge_change_v2_mkr.mat"); % version 2
 
 % 123x123 % version 1
 % 129x129 % version 2
@@ -119,8 +119,8 @@ for j = 1:n
 
 end
 
-figure;
-plot(vect_f,mode_yBdd_c, "LineWidth",1.2), xlabel('[Hz]'), ylabel('[(m/s²) / N]'), title('FRF yB_d_d of the Changed Structure'), grid on;
+% figure;
+% plot(vect_f,mode_yBdd_c, "LineWidth",1.2), xlabel('[Hz]'), ylabel('[(m/s²) / N]'), title('FRF yB_d_d of the Changed Structure'), grid on;
 
 
 

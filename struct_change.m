@@ -15,11 +15,11 @@ g = 9.81; %[m/s^2]
 tot_mass_max = mass*1.05; % max allowed mass of the bridge
 
 % Verify constraints if added two diagonal beams around point B
-% new_mass = 23826.7631;
-% if (new_mass < tot_mass_max) 
-%     fprintf('\nNew bridge mass respects constraint. \n');
-%     fprintf('Remaining mass possible to add: %.6f kg\n', (tot_mass_max-new_mass));
-% end
+new_mass = 23826.7631;
+if (new_mass < tot_mass_max) 
+    fprintf('\nNew bridge mass respects constraint. \n');
+    fprintf('Remaining mass possible to add: %.6f kg\n', (tot_mass_max-new_mass));
+end
 
 
 
@@ -81,8 +81,8 @@ end
 
 
 %% Structural matrices of the changed structure
-%H_c = load("truss_bridge_change_mkr.mat"); % version 1
-H_c = load("data_files/truss_bridge_change_v2_mkr.mat"); % version 2
+%H_c = load("truss_bridge_change_mkr.mat"); % version 1 - reduction of yBdd of 14.97%
+H_c = load("data_files/truss_bridge_change_v2_mkr.mat"); % version 2 - reduction of yBdd of 21.5%
 
 % 123x123 % version 1
 % 129x129 % version 2
@@ -144,7 +144,7 @@ fprintf('Modified FRF max amplitude: %.4e at f = %.2f Hz\n', a_max_c, f_max_c);
 fprintf('Reduction: %.5f %% \n\n', reduction);
 
 % figure;
-% plot(vect_f,mode_yBdd,  vect_f,mode_yBdd_c, "LineWidth",1.2), xlabel('[Hz]'), ylabel('[(m/s²) / N]'), title('FRF yB_d_d Comparison'), grid on, legend('yB_d_d', 'yB_{dd}C');
+% plot(vect_f,mode_yBdd,  vect_f,mode_yBdd_c, "LineWidth",1.2), xlabel('[Hz]'), ylabel('[(m/s²) / N]'), title('FRF yB_d_d Comparison'), grid on, legend('yB_d_d', 'yB_{dd}modified');
 
 
 

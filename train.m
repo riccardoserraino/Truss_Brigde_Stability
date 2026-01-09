@@ -83,7 +83,7 @@ for i = 1:k_max
         risk = 'OUT OF RANGE';
     end
     
-    fprintf(' %2d  |     %.3f      |        %.2f         | %s\n', ...
+    fprintf(' %2d  |     %.4f      |        %.2f         | %s\n', ...
         i, freq(i), v_crit_kmh(i), risk)
 end
 

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this code or build on this work, please cite it as below."
+type: software
+title: "Single-Span Metallic Truss Bridge: Dynamic Analysis"
+abstract: "Finite element dynamic analysis of a steel truss bridge under seismic and moving train loads, Dynamics of Mechanical Systems course at Politecnico di Milano."
+authors:
+  - family-names: "Serraino"
+    given-names: "Riccardo"
+date-released: 2026-01-26
+repository-code: "https://github.com/riccardoserraino/Truss_Brigde_Stability_Analysis"
+license: MIT
